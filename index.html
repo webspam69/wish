@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Happy Rose Day 🌹</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500&display=swap"
+        rel="stylesheet">
+
+    <style>
+        html,
+        body {
+            background: #ffdde1;
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- INTRO PAGE -->
+    <div class="page active" id="intro">
+        <div class="rose-container">
+            <div class="rose-grow">🌹</div>
+            <div class="growing-text">For you jaan</div>
+        </div>
+    </div>
+
+
+    <div class="page" id="page1">
+        <h1>Happy Rose Day 🌹</h1>
+        <p>Ek pyara sa rose sirf tumhare liye meri jaan 🌷</p>
+
+        <div class="buttons">
+            <button class="accept" onclick="accept()">Accept 💕</button>
+            <button class="decline" onclick="decline()">Decline 😶</button>
+        </div>
+    </div>
+
+    <div class="page" id="page2">
+        <h1>You’re Lucky 💫</h1>
+        <p>You truly have a very caring and loving boyfriend 🥰</p>
+        <button class="next" onclick="nextPage()">Next 💌</button>
+    </div>
+
+    <div class="page" id="page3">
+        <h1>I’m Really Sorry Jaan 💔</h1>
+        <p>
+            I made a mistake…<br>
+            I’m truly sorry from my heart 😞<br>
+            Ik i am not that perfect but i will try to be the best for you 💖<br>
+            I love you so much Jaan💕<br>
+            Please forgive me 🥺❤️
+        </p>
+
+        <input type="text" id="loveInput" placeholder="Type 'I love you' 💕">
+        <button class="next" onclick="checkLove()">Submit 💌</button>
+    </div>
+
+    <!-- FINAL LOVE PAGE -->
+    <div class="page" id="page4">
+        <div class="love-bg">
+            <h1>❤️ Forever Us ❤️</h1>
+            <p>
+                We will always stay together like this…<br>
+                No matter how many fights or hard times come our way 💞
+            </p>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Arre jaan, Accept choose karo na 💕</div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

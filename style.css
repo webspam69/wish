@@ -1,0 +1,306 @@
+
+/* HIDE ALL PAGES INITIALLY */
+.page{
+    display:none;
+}
+
+/* ONLY ACTIVE PAGE SHOULD SHOW */
+.page.active{
+    display:flex;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    font-family:'Poppins', sans-serif;
+    overflow:hidden;
+}
+
+
+/* INTRO */
+#intro{
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    z-index:9999;
+}
+
+.rose-container{
+    position:relative;
+    height:100%;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+}
+
+/* ROSE */
+.rose-grow{
+    font-size:40px;
+    animation: megaGrow 4s ease forwards;
+}
+
+/* TEXT – FIXED & CENTERED */
+.growing-text{
+    position:absolute;
+    bottom:20%;              /* 👈 hamesha neeche rahega */
+    width:100%;
+    text-align:center;
+    font-size:16px;
+    color:white;
+    opacity:0;
+    animation: textFade 4s ease forwards;
+}
+
+
+/* ROSE GROW – VERY BIG */
+@keyframes megaGrow{
+    0%{
+        transform:scale(0.2);
+        opacity:0;
+    }
+    30%{
+        opacity:1;
+    }
+    100%{
+        transform:scale(12); /* 🔥 VERY BIG */
+        opacity:1;
+    }
+}
+
+/* TEXT */
+@keyframes textFade{
+    0%{opacity:0; transform:scale(0.6)}
+    60%{opacity:1; transform:scale(1.4)}
+    100%{opacity:1; transform:scale(1.6)}
+}
+
+/* EXIT EFFECT */
+.intro-exit{
+    animation: introExit 1.2s ease forwards;
+}
+
+@keyframes introExit{
+    to{
+        opacity:0;
+        transform:scale(1.2);
+    }
+}
+
+.celebrate-rose{
+    position:fixed;
+    top:-50px;
+    font-size:28px;
+    animation: fallCelebrate linear forwards;
+    z-index:999;
+}
+
+@keyframes fallCelebrate{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+
+/* pages */
+.page{
+    position:absolute;
+    inset:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+    animation: slideFade 0.9s ease;
+}
+
+.page.active{
+    display:flex;
+}
+
+h1{
+    font-family:'Pacifico', cursive;
+    font-size:clamp(2.2rem,6vw,3rem);
+    color:#fff;
+}
+
+p{
+    color:#fff;
+    font-size:1.1rem;
+    margin-top:15px;
+}
+
+/* buttons */
+.buttons{
+    margin-top:30px;
+}
+
+button{
+    padding:14px 32px;
+    border:none;
+    border-radius:30px;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.3s;
+    animation:bounce 2s infinite;
+}
+
+.accept{
+    background:#ff5f8a;
+    color:white;
+}
+
+.decline{
+    background:white;
+    color:#ff5f8a;
+}
+
+.next{
+    background:#ff5f8a;
+    color:white;
+    margin-top:25px;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-6px)}
+}
+
+@keyframes slideFade{
+    from{opacity:0; transform:translateY(40px)}
+    to{opacity:1; transform:translateY(0)}
+}
+
+/* hearts & roses */
+.floating{
+    position:absolute;
+    top:-50px;
+    font-size:22px;
+    animation: float linear infinite;
+}
+
+@keyframes float{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+
+/* toast */
+.toast{
+    position:fixed;
+    bottom:25px;
+    background:white;
+    color:#ff5f8a;
+    padding:12px 25px;
+    border-radius:25px;
+    font-size:0.9rem;
+    opacity:0;
+    transition:0.4s;
+}
+.toast.show{opacity:1}
+
+/* responsive */
+@media(max-width:480px){
+    p{font-size:1rem}
+    button{padding:12px 26px}
+
+}
+
+input{
+    margin-top:20px;
+    padding:12px 18px;
+    border-radius:25px;
+    border:none;
+    outline:none;
+    font-size:1rem;
+    width:260px;
+    text-align:center;
+}
+
+/* final love page */
+.love-bg{
+    height:100%;
+    width:100%;
+    background:
+      linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),
+      url("your-photo.jpg");
+background-size: cover;
+background-repeat: no-repeat;
+background-color:#ffdde1;
+    background-position:center 28%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    animation: zoomIn 1.5s ease;
+}
+
+
+.love-bg h1{
+    font-size:clamp(2.5rem,6vw,3.5rem);
+    color:white;
+}
+
+.love-bg p{
+    color:white;
+    font-size:1.2rem;
+    margin-top:15px;
+}
+
+@keyframes zoomIn{
+    from{transform:scale(1.2); opacity:0}
+    to{transform:scale(1); opacity:1}
+}
+
+/* popup */
+.popup{
+    position:fixed;
+    top:-70px;
+    left:50%;
+    transform:translateX(-50%);
+    background:white;
+    color:#ff5f8a;
+    padding:14px 26px;
+    border-radius:30px;
+    font-size:0.95rem;
+    box-shadow:0 12px 30px rgba(0,0,0,0.25);
+    z-index:9999;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    animation: popupDown 0.6s ease forwards, shake 0.4s ease 0.6s;
+}
+
+/* slide down from top */
+@keyframes popupDown{
+    from{
+        top:-70px;
+        opacity:0;
+    }
+    to{
+        top:20px;
+        opacity:1;
+    }
+}
+
+/* cute shake */
+@keyframes shake{
+    0%{transform:translateX(-50%) translateX(0)}
+    25%{transform:translateX(-50%) translateX(-6px)}
+    50%{transform:translateX(-50%) translateX(6px)}
+    75%{transform:translateX(-50%) translateX(-4px)}
+    100%{transform:translateX(-50%) translateX(0)}
+}
+
